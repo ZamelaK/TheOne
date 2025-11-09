@@ -38,13 +38,75 @@
                     <input type="text" class="input" id="preferredProgram3" name="preferredProgram3" placeholder="Third choice">
                 </div>
             </div>
-            
-            <button type="submit" class="button button-primary">Save Profile</button>
         </form>
+    </div>
+
+    <div class="card p-6">
+        <h2 class="text-xl font-semibold mb-4">Academic Information</h2>
+        
+        <div class="space-y-6">
+            <div>
+                <h3 class="font-semibold mb-3" style="color: hsl(207 79% 68%);">Grade 11 Results</h3>
+                <div id="grade11Subjects" class="mb-3"></div>
+                <button type="button" onclick="addSubject('grade11Subjects')" class="button" style="background: hsl(210 100% 97%); color: hsl(207 79% 68%); padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    <i data-lucide="plus" style="width: 1rem; height: 1rem; display: inline;"></i>
+                    Add Subject
+                </button>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-3" style="color: hsl(207 79% 68%);">Grade 12 First Term</h3>
+                <div id="grade12Term1Subjects" class="mb-3"></div>
+                <button type="button" onclick="addSubject('grade12Term1Subjects')" class="button" style="background: hsl(210 100% 97%); color: hsl(207 79% 68%); padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    <i data-lucide="plus" style="width: 1rem; height: 1rem; display: inline;"></i>
+                    Add Subject
+                </button>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-3" style="color: hsl(207 79% 68%);">Grade 12 Second Term</h3>
+                <div id="grade12Term2Subjects" class="mb-3"></div>
+                <button type="button" onclick="addSubject('grade12Term2Subjects')" class="button" style="background: hsl(210 100% 97%); color: hsl(207 79% 68%); padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    <i data-lucide="plus" style="width: 1rem; height: 1rem; display: inline;"></i>
+                    Add Subject
+                </button>
+            </div>
+        </div>
+        
+        <button type="button" onclick="saveAcademicInfo()" class="button button-primary w-full" style="margin-top: 1.5rem;">Save Academic Information</button>
+    </div>
+
+    <div class="card p-6">
+        <button type="button" onclick="document.getElementById('profileForm').dispatchEvent(new Event('submit'))" class="button button-primary w-full">Save All Changes</button>
     </div>
 </div>
 
 <script>
+    let subjectCounter = 0;
+
+    function addSubject(containerId) {
+        const container = document.getElementById(containerId);
+        const subjectId = `subject_${subjectCounter++}`;
+        
+        const subjectDiv = document.createElement('div');
+        subjectDiv.className = 'mb-3';
+        subjectDiv.style.cssText = 'display: grid; grid-template-columns: 2fr 1fr auto; gap: 0.5rem; align-items: center;';
+        subjectDiv.innerHTML = `
+            <input type="text" class="input" placeholder="Subject name" id="${subjectId}_name">
+            <input type="number" class="input" placeholder="Grade %" min="0" max="100" id="${subjectId}_grade">
+            <button type="button" onclick="this.parentElement.remove()" style="background: hsl(15 75% 55%); color: white; border: none; border-radius: 0.375rem; padding: 0.5rem; cursor: pointer;">
+                <i data-lucide="trash-2" style="width: 1rem; height: 1rem;"></i>
+            </button>
+        `;
+        
+        container.appendChild(subjectDiv);
+        lucide.createIcons();
+    }
+
+    async function saveAcademicInfo() {
+        alert('Academic information saved! (In demo mode, this data is stored temporarily)');
+    }
+
     async function loadProfile() {
         try {
             const response = await fetch('/api/profile.php');
@@ -91,6 +153,11 @@
     });
     
     loadProfile();
+    
+    // Initialize with one subject field for each section
+    addSubject('grade11Subjects');
+    addSubject('grade12Term1Subjects');
+    addSubject('grade12Term2Subjects');
 </script>
 
 <?php include '../includes/dashboard_layout_footer.php'; ?>

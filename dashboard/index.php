@@ -45,22 +45,68 @@
         </div>
     </div>
 
-    <div class="card p-6">
-        <h2 class="text-xl font-semibold mb-4">Recent Applications</h2>
-        <div id="recentApplications">Loading...</div>
+    <div class="grid grid-cols-1 lg:grid-cols-2" style="gap: 1.5rem;">
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-4">Application Status</h2>
+            <canvas id="statusChart" width="300" height="300"></canvas>
+        </div>
+        
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-4">Recent Applications</h2>
+            <div id="recentApplications">Loading...</div>
+        </div>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
     async function loadDashboard() {
         try {
             const response = await fetch('/api/applications.php');
             const applications = await response.json();
             
+            const pending = applications.filter(a => a.status === 'Pending' || a.status === 'In Review').length;
+            const accepted = applications.filter(a => a.status === 'Accepted').length;
+            const rejected = applications.filter(a => a.status === 'Rejected').length;
+            
             document.getElementById('totalApps').textContent = applications.length;
-            document.getElementById('pendingApps').textContent = applications.filter(a => a.status === 'Pending').length;
-            document.getElementById('acceptedApps').textContent = applications.filter(a => a.status === 'Accepted').length;
-            document.getElementById('totalDecisions').textContent = applications.filter(a => a.status !== 'Pending').length;
+            document.getElementById('pendingApps').textContent = pending;
+            document.getElementById('acceptedApps').textContent = accepted;
+            document.getElementById('totalDecisions').textContent = accepted + rejected;
+            
+            // Create pie chart
+            const ctx = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Pending', 'Accepted', 'Rejected'],
+                    datasets: [{
+                        data: [pending, accepted, rejected],
+                        backgroundColor: [
+                            'hsl(27 90% 65%)',
+                            'hsl(120 50% 45%)',
+                            'hsl(15 75% 55%)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: {
+                                    family: "'PT Sans', sans-serif",
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
             
             if (applications.length > 0) {
                 const recent = applications.slice(0, 5);

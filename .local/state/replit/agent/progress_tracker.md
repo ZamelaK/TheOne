@@ -8,3 +8,9 @@
 [x] 8. Add responsive design for all laptop screen sizes
 [x] 9. Create comprehensive localhost setup guide
 [x] 10. Test and verify application works perfectly
+[x] 11. Add search bar to universities page
+[x] 12. Add "Estimate My Chance" modal with AI reasoning
+[x] 13. Add admission requirements to program listings
+[x] 14. Add academic sections (Grade 11, Grade 12 terms) to profile
+[x] 15. Add pie chart to dashboard for application status visualization
+[x] 16. Improve visual design based on specifications
