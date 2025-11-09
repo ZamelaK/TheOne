@@ -2,12 +2,12 @@
     {
         "id": 1,
         "user_id": 1,
-        "phone": null,
-        "id_number": null,
+        "phone": "",
+        "id_number": "",
         "profile_picture": null,
-        "preferred_location": null,
-        "preferred_program_1": null,
-        "preferred_program_2": null,
-        "preferred_program_3": null
+        "preferred_location": "",
+        "preferred_program_1": "",
+        "preferred_program_2": "",
+        "preferred_program_3": ""
     }
 ]
