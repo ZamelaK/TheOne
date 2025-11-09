@@ -1,6 +1,6 @@
 -- Create database
-CREATE DATABASE IF NOT EXISTS nextstep_college CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE nextstep_college;
+CREATE DATABASE IF NOT EXISTS mydatabase CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE mydatabase;
 
 -- Users table
 CREATE TABLE IF NOT EXISTS users (

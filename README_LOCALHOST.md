@@ -57,7 +57,7 @@ Edit `config/database.php` and update these settings:
 
 ```php
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'nextstep_college');
+define('DB_NAME', 'mydatabase');
 define('DB_USER', 'root');        // Change if needed
 define('DB_PASS', '');            // Add your MySQL password if set
 ```
@@ -65,32 +65,32 @@ define('DB_PASS', '');            // Add your MySQL password if set
 ### 4. Copy Files to Web Server Directory
 
 **For XAMPP:**
-- Copy all files to `C:\xampp\htdocs\nextstep\`
+- Copy all files to `C:\xampp\htdocs\NextStep\`
 
 **For MAMP:**
-- Copy all files to `/Applications/MAMP/htdocs/nextstep/`
+- Copy all files to `/Applications/MAMP/htdocs/NextStep/`
 
 **For Linux/Apache:**
-- Copy all files to `/var/www/html/nextstep/`
+- Copy all files to `/var/www/html/NextStep/`
 
 ### 5. Set Permissions (Linux/Mac only)
 
 ```bash
-sudo chmod -R 755 /var/www/html/nextstep/
-sudo chown -R www-data:www-data /var/www/html/nextstep/
+sudo chmod -R 755 /var/www/html/NextStep/
+sudo chown -R www-data:www-data /var/www/html/NextStep/
 ```
 
 ### 6. Access the Application
 
 Open your web browser and navigate to:
 ```
-http://localhost/nextstep/
+http://localhost/NextStep/
 ```
 
 ## Default File Structure
 
 ```
-nextstep/
+NextStep/
 ├── api/
 │   ├── auth.php           # Authentication endpoints
 │   ├── applications.php   # Applications CRUD
@@ -124,7 +124,7 @@ nextstep/
 ## Usage
 
 ### Create an Account
-1. Go to http://localhost/nextstep/
+1. Go to http://localhost/NextStep/
 2. Click "Sign up"
 3. Fill in your details
 4. Click "Create Account"
@@ -164,7 +164,7 @@ nextstep/
 ### Cannot connect to database
 - Check if MySQL is running
 - Verify database credentials in `config/database.php`
-- Make sure the database `nextstep_college` exists
+- Make sure the database `mydatabase` exists
 
 ### Page not found / 404 errors
 - Check if files are in the correct directory

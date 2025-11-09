@@ -1,7 +1,7 @@
 <?php
 // Database configuration
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'nextstep_college');
+define('DB_NAME', 'mydatabase');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
