@@ -18,6 +18,39 @@ $initials = implode('', array_map(function($word) { return strtoupper($word[0]);
     <link rel="stylesheet" href="/assets/css/app.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        /* Responsive Design - Works on all laptop sizes */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 14rem;
+            }
+            .content {
+                padding: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -16rem;
+                top: 0;
+                bottom: 0;
+                z-index: 1000;
+                transition: left 0.3s;
+            }
+            .sidebar.open {
+                left: 0;
+            }
+            .mobile-menu-btn {
+                display: block !important;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+        }
+        
         .sidebar {
             width: 16rem;
             background: hsl(210 40% 93%);
@@ -153,6 +186,9 @@ $initials = implode('', array_map(function($word) { return strtoupper($word[0]);
 
         <div class="main-content">
             <div class="header">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()" style="display: none; margin-right: auto; padding: 0.5rem; border: none; background: none; cursor: pointer;">
+                    <i data-lucide="menu" style="width: 1.5rem; height: 1.5rem;"></i>
+                </button>
                 <div class="dropdown">
                     <div class="avatar" data-testid="button-user-menu"><?php echo $initials; ?></div>
                     <div class="dropdown-content">

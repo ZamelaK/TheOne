@@ -1,0 +1,78 @@
+Core Technologies to Use:
+
+Framework: Next.js (This uses React, which is a JavaScript library).
+Primary Language: JavaScript.
+Structure: HTML (written as JSX within JavaScript files).
+Styling: CSS (implemented with the Tailwind CSS framework for utility classes).
+1. Overall Visual Style (The Theme)
+
+Primary Color: A calming, trustworthy blue (#64B5F6). Use this for primary buttons, links, and important icons.
+Background Color: A very light, airy blue (#E3F2FD). Use this for the main background of the dashboard pages.
+Accent Color: An energetic, attention-grabbing orange (#FFB74D). Use this for highlighting important information or secondary actions.
+Fonts:
+Headlines: Use the 'Poppins' font (sans-serif) for all major titles and headings to give a modern, geometric feel.
+Body Text: Use the 'PT Sans' font (sans-serif) for all paragraphs, labels, and other text to ensure readability.
+Layout Style: The entire app uses a clean, card-based layout. Information is grouped into rounded cards with soft shadows to give the interface depth and a professional feel. Use lucide-react for all icons.
+2. Authentication Pages (Login & Signup)
+
+These pages are full-screen and center their content both vertically and horizontally.
+
+Login Page (/):
+
+Content: A GraduationCap icon (as a logo), a large "Welcome to NextStep" heading, and a smaller descriptive paragraph. Below this is a card containing the login form.
+Form: The form is inside a card with a prominent shadow. It has "Login" as the title, an email input (pre-filled with student@nextstep.com), a password input (pre-filled with password), a "Forgot your password?" link, a main "Sign In" button, and a link at the bottom saying "Don't have an account? Sign up".
+Functionality: Clicking the "Sign In" button should navigate the user to the /dashboard page.
+Signup Page (/signup):
+
+Layout: Identical to the login page, but with a different form.
+Content: Logo, "Create an Account" heading, and a subtitle.
+Form: A card with fields for "Full Name," "Email," "Password," and "Confirm Password." It has a "Create Account" button and a link at the bottom saying "Already have an account? Sign in".
+Functionality: Clicking "Create Account" should show a success notification ("Account Created!") and navigate the user back to the login page.
+3. Main Dashboard Layout (/dashboard/*)
+
+This is the core layout for the authenticated user experience.
+
+Structure: A two-column layout.
+Left Column: A collapsible sidebar for navigation.
+Right Column: The main content area, which includes a header and the page content.
+Sidebar:
+Appearance: Has a dark blue background. When expanded, it shows icons and text labels. When collapsed, it shows only the icons.
+Content:
+A header with the "NextStep" logo and name.
+Navigation Links (with icons): "Dashboard", "My Profile", "Applications", "Universities", "Colleges", "Essay Helper", and "My Documents".
+A "Log Out" button at the very bottom.
+Functionality: The sidebar is collapsible on desktop. On mobile, it is hidden by default and slides out from the left when a menu icon in the header is clicked. The active page link should be visually highlighted.
+Main Content Area:
+Header: A sticky header at the top that stays visible on scroll. It contains a menu icon (on mobile to open the sidebar) and a user avatar on the right.
+User Avatar: Clicking the avatar opens a dropdown menu with links to "Profile" and "Log out".
+Page View: The area below the header where the content for each specific page is rendered. It has light blue background and padding.
+4. Dashboard Pages (Functionality and Content)
+
+Dashboard Home (/dashboard):
+Content: A welcome message ("Welcome back, [User]!"). A grid of four stat cards: "Applications Submitted," "Pending Review," "Offers Received," and "Decisions Received," each with a number and an icon. Below that, a pie chart visualizing the status of all applications.
+My Profile (/dashboard/profile):
+Content: A large form where the user can edit their profile.
+Form Sections:
+Personal Information: Fields for Full Name, Email, Phone Number, ID Number, and an option to upload a profile picture.
+Academic Information: Three separate sections for "Grade 11 Results," "Grade 12 First Term," and "Grade 12 Second Term." Each section has a table to add subjects and grades (as percentages), plus a file upload button for a report card.
+Preferences: Fields for "Preferred Location" and up to three "Preferred Programs."
+Functionality: A "Save Changes" button at the bottom.
+Applications (/dashboard/applications):
+Content: A title ("My Applications") and a table listing all of the user's university applications.
+Table Columns: "University," "Program," "Status," "Date Submitted," and "Feedback."
+Status Badge: The "Status" column should use colored badges (e.g., green for 'Accepted', red for 'Rejected', yellow for 'Pending') to be easily scannable.
+Universities (/dashboard/universities):
+Content: A search bar at the top to filter universities. Below is a grid of university cards.
+University Card: Each card displays the university's image, name, and location. It lists popular programs with their admission requirements. There is a button on each program to "Estimate My Chance."
+Chance Estimator: Clicking a program opens a modal window. The modal shows an estimated admission chance (as a percentage) and AI-generated reasoning. It also has a button to "Suggest Alternatives."
+Colleges (/dashboard/colleges):
+Layout: Similar to the universities page, with a search bar and a grid of college cards.
+College Card: Displays the college's image, name, location, and a list of popular programs.
+AI Essay Helper (/dashboard/essay-helper):
+Layout: A two-panel view.
+Left Panel: A large textarea where the user can paste their application essay. There is a "Review My Essay" button below it.
+Right Panel: This area is initially empty. After the user clicks "Review," it shows AI-generated feedback, including an overall score (e.g., 85/100), a summary, and specific suggestions for improvement.
+My Documents (/dashboard/documents):
+Content: A button to "Upload Document" and a table listing all uploaded files.
+Table Columns: "Document Name," "Type" (e.g., ID, Transcript, Essay), "Date Uploaded," and "Actions" (buttons to view, download, or delete).
+Upload Functionality: Clicking "Upload Document" opens a modal to name the file, select its type, and choose a file from the computer.

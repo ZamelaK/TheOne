@@ -4,3 +4,34 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Demo data (Replit only)
+data/
+*.json
+
+# PHP sessions
+sessions/
+
+# Temporary files
+*.tmp
+*.log
+
+# User uploads
+uploads/
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
