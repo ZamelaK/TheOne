@@ -75,38 +75,49 @@
             document.getElementById('totalDecisions').textContent = accepted + rejected;
             
             // Create pie chart
-            const ctx = document.getElementById('statusChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Pending', 'Accepted', 'Rejected'],
-                    datasets: [{
-                        data: [pending, accepted, rejected],
-                        backgroundColor: [
-                            'hsl(27 90% 65%)',
-                            'hsl(120 50% 45%)',
-                            'hsl(15 75% 55%)'
-                        ],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                padding: 15,
-                                font: {
-                                    family: "'PT Sans', sans-serif",
-                                    size: 12
+            const ctx = document.getElementById('statusChart');
+            if (ctx && typeof Chart !== 'undefined') {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Pending', 'Accepted', 'Rejected'],
+                        datasets: [{
+                            data: [pending || 1, accepted || 1, rejected || 1],
+                            backgroundColor: [
+                                'hsl(27 90% 65%)',
+                                'hsl(120 50% 45%)',
+                                'hsl(15 75% 55%)'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: {
+                                        family: "'PT Sans', sans-serif",
+                                        size: 12
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.parsed;
+                                    }
                                 }
                             }
                         }
                     }
-                }
-            });
+                });
+            } else {
+                console.error('Chart.js not loaded or canvas element not found');
+            }
             
             if (applications.length > 0) {
                 const recent = applications.slice(0, 5);

@@ -70,6 +70,8 @@ class DemoStorage {
         $this->writeData($this->dataFile, $users);
         
         $this->createProfile($userId);
+        $this->createDemoApplications($userId);
+        $this->createDemoDocuments($userId);
         
         return $user;
     }
@@ -134,7 +136,7 @@ class DemoStorage {
         return $userApps;
     }
     
-    public function createApplication($userId, $university, $program, $status = 'In Review') {
+    public function createApplication($userId, $university, $program, $status = 'In Review', $feedback = null) {
         $applications = $this->readData($this->applicationsFile);
         
         $appId = count($applications) > 0 ? max(array_column($applications, 'id')) + 1 : 1;
@@ -146,7 +148,7 @@ class DemoStorage {
             'program' => $program,
             'status' => $status,
             'date_submitted' => date('Y-m-d H:i:s'),
-            'feedback' => null
+            'feedback' => $feedback
         ];
         
         $applications[] = $application;
@@ -206,6 +208,45 @@ class DemoStorage {
         }
         
         return $deleted;
+    }
+    
+    private function createDemoApplications($userId) {
+        $demoApps = [
+            [
+                'university' => 'University of Cape Town',
+                'program' => 'Computer Science',
+                'status' => 'Pending',
+                'feedback' => 'Application under review'
+            ],
+            [
+                'university' => 'Stellenbosch University',
+                'program' => 'Engineering',
+                'status' => 'Accepted',
+                'feedback' => 'Congratulations! You have been accepted.'
+            ],
+            [
+                'university' => 'University of Pretoria',
+                'program' => 'Data Science',
+                'status' => 'In Review',
+                'feedback' => 'Documents received, awaiting committee review'
+            ]
+        ];
+        
+        foreach ($demoApps as $app) {
+            $this->createApplication($userId, $app['university'], $app['program'], $app['status'], $app['feedback']);
+        }
+    }
+    
+    private function createDemoDocuments($userId) {
+        $demoDocs = [
+            ['name' => 'National ID Card', 'type' => 'id'],
+            ['name' => 'Grade 11 Final Transcript', 'type' => 'transcript'],
+            ['name' => 'Personal Statement', 'type' => 'essay']
+        ];
+        
+        foreach ($demoDocs as $doc) {
+            $this->createDocument($userId, $doc['name'], $doc['type']);
+        }
     }
     
     public function getSubjectsByProfileId($profileId) {

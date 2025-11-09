@@ -43,8 +43,13 @@
                     <option value="other">Other</option>
                 </select>
             </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Upload File</label>
+                <input type="file" class="input" id="docFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="padding: 0.5rem;">
+                <p class="text-sm" style="color: hsl(210 15% 35%); margin-top: 0.5rem;">Accepted formats: PDF, DOC, DOCX, JPG, PNG</p>
+            </div>
             <div class="flex gap-2">
-                <button type="submit" class="button button-primary">Add</button>
+                <button type="submit" class="button button-primary">Upload Document</button>
                 <button type="button" onclick="hideAddDocumentModal()" class="button" style="background: hsl(210 30% 88%)">Cancel</button>
             </div>
         </form>
@@ -62,14 +67,27 @@
             if (documents.length > 0) {
                 tbody.innerHTML = documents.map(doc => `
                     <tr>
-                        <td class="font-medium">${doc.name}</td>
-                        <td>${doc.type.toUpperCase()}</td>
+                        <td class="font-medium">
+                            <i data-lucide="file-text" style="width: 1rem; height: 1rem; display: inline; margin-right: 0.5rem;"></i>
+                            ${doc.name}
+                        </td>
+                        <td>
+                            <span class="badge" style="background: hsl(207 79% 90%); color: hsl(207 79% 30%);">
+                                ${doc.type.toUpperCase()}
+                            </span>
+                        </td>
                         <td>${new Date(doc.date_uploaded).toLocaleDateString()}</td>
                         <td>
-                            <button onclick="deleteDocument(${doc.id})" class="text-sm" style="color: hsl(0 70% 55%)">Delete</button>
+                            <button onclick="viewDocument(${doc.id})" class="text-sm" style="color: hsl(207 79% 68%); margin-right: 1rem;">
+                                <i data-lucide="eye" style="width: 1rem; height: 1rem; display: inline;"></i> View
+                            </button>
+                            <button onclick="deleteDocument(${doc.id})" class="text-sm" style="color: hsl(0 70% 55%)">
+                                <i data-lucide="trash-2" style="width: 1rem; height: 1rem; display: inline;"></i> Delete
+                            </button>
                         </td>
                     </tr>
                 `).join('');
+                lucide.createIcons();
             } else {
                 tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: hsl(210 15% 35%)">No documents yet</td></tr>';
             }
@@ -92,9 +110,19 @@
     document.getElementById('addDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         
+        const fileInput = document.getElementById('docFile');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+            alert('Please select a file to upload');
+            return;
+        }
+        
         const data = {
             name: document.getElementById('docName').value,
-            type: document.getElementById('docType').value
+            type: document.getElementById('docType').value,
+            file_name: file.name,
+            file_size: (file.size / 1024).toFixed(2) + ' KB'
         };
         
         try {
@@ -105,6 +133,7 @@
             });
             
             if (response.ok) {
+                alert('Document uploaded successfully!');
                 hideAddDocumentModal();
                 loadDocuments();
             } else {
@@ -114,6 +143,10 @@
             alert('An error occurred. Please try again.');
         }
     });
+    
+    function viewDocument(id) {
+        alert('Document viewer feature coming soon! (This would open the document in a new window)');
+    }
     
     async function deleteDocument(id) {
         if (!confirm('Are you sure you want to delete this document?')) return;
