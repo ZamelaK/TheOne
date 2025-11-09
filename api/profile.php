@@ -9,19 +9,33 @@ if (!isLoggedIn()) {
     exit;
 }
 
-// Check if database is available
+// Use demo storage if database is not available (Replit demo mode)
+$useDemo = false;
+$demoStorage = null;
 if (!$dbConnected) {
-    http_response_code(503);
-    echo json_encode([
-        'message' => 'Database not available. This application requires MySQL to function. Please see README_LOCALHOST.md for setup instructions.'
-    ]);
-    exit;
+    require_once '../includes/demo_storage.php';
+    $demoStorage = new DemoStorage();
+    $useDemo = true;
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
 $userId = getCurrentUserId();
 
 if ($method === 'GET') {
+    if ($useDemo) {
+        $profile = $demoStorage->getProfileByUserId($userId);
+
+        if (!$profile) {
+            http_response_code(404);
+            echo json_encode(['message' => 'Profile not found']);
+            exit;
+        }
+
+        $profile['subjects'] = $demoStorage->getSubjectsByProfileId($profile['id']);
+        echo json_encode($profile);
+        exit;
+    }
+
     $stmt = $pdo->prepare("SELECT * FROM profiles WHERE user_id = ?");
     $stmt->execute([$userId]);
     $profile = $stmt->fetch();
@@ -43,6 +57,29 @@ if ($method === 'GET') {
 
 if ($method === 'PUT') {
     $data = json_decode(file_get_contents('php://input'), true);
+    
+    if ($useDemo) {
+        $updateData = [
+            'phone' => $data['phone'] ?? null,
+            'id_number' => $data['idNumber'] ?? null,
+            'preferred_location' => $data['preferredLocation'] ?? null,
+            'preferred_program_1' => $data['preferredProgram1'] ?? null,
+            'preferred_program_2' => $data['preferredProgram2'] ?? null,
+            'preferred_program_3' => $data['preferredProgram3'] ?? null,
+        ];
+
+        $profile = $demoStorage->updateProfile($userId, $updateData);
+
+        if (!$profile) {
+            http_response_code(404);
+            echo json_encode(['message' => 'Profile not found']);
+            exit;
+        }
+
+        $profile['subjects'] = $demoStorage->getSubjectsByProfileId($profile['id']);
+        echo json_encode($profile);
+        exit;
+    }
     
     $stmt = $pdo->prepare("SELECT id FROM profiles WHERE user_id = ?");
     $stmt->execute([$userId]);

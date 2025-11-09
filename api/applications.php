@@ -9,19 +9,25 @@ if (!isLoggedIn()) {
     exit;
 }
 
-// Check if database is available
+// Use demo storage if database is not available (Replit demo mode)
+$useDemo = false;
+$demoStorage = null;
 if (!$dbConnected) {
-    http_response_code(503);
-    echo json_encode([
-        'message' => 'Database not available. This application requires MySQL to function. Please see README_LOCALHOST.md for setup instructions.'
-    ]);
-    exit;
+    require_once '../includes/demo_storage.php';
+    $demoStorage = new DemoStorage();
+    $useDemo = true;
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
 $userId = getCurrentUserId();
 
 if ($method === 'GET') {
+    if ($useDemo) {
+        $applications = $demoStorage->getApplicationsByUserId($userId);
+        echo json_encode($applications);
+        exit;
+    }
+
     $stmt = $pdo->prepare("SELECT * FROM applications WHERE user_id = ? ORDER BY date_submitted DESC");
     $stmt->execute([$userId]);
     $applications = $stmt->fetchAll();
@@ -38,6 +44,12 @@ if ($method === 'POST') {
     if (empty($university) || empty($program)) {
         http_response_code(400);
         echo json_encode(['message' => 'University and program are required']);
+        exit;
+    }
+
+    if ($useDemo) {
+        $application = $demoStorage->createApplication($userId, $university, $program, $status);
+        echo json_encode($application);
         exit;
     }
 

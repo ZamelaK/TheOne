@@ -9,19 +9,25 @@ if (!isLoggedIn()) {
     exit;
 }
 
-// Check if database is available
+// Use demo storage if database is not available (Replit demo mode)
+$useDemo = false;
+$demoStorage = null;
 if (!$dbConnected) {
-    http_response_code(503);
-    echo json_encode([
-        'message' => 'Database not available. This application requires MySQL to function. Please see README_LOCALHOST.md for setup instructions.'
-    ]);
-    exit;
+    require_once '../includes/demo_storage.php';
+    $demoStorage = new DemoStorage();
+    $useDemo = true;
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
 $userId = getCurrentUserId();
 
 if ($method === 'GET') {
+    if ($useDemo) {
+        $documents = $demoStorage->getDocumentsByUserId($userId);
+        echo json_encode($documents);
+        exit;
+    }
+
     $stmt = $pdo->prepare("SELECT * FROM documents WHERE user_id = ? ORDER BY date_uploaded DESC");
     $stmt->execute([$userId]);
     $documents = $stmt->fetchAll();
@@ -41,6 +47,12 @@ if ($method === 'POST') {
         exit;
     }
 
+    if ($useDemo) {
+        $document = $demoStorage->createDocument($userId, $name, $type, $filePath);
+        echo json_encode($document);
+        exit;
+    }
+
     $stmt = $pdo->prepare("INSERT INTO documents (user_id, name, type, file_path) VALUES (?, ?, ?, ?)");
     $stmt->execute([$userId, $name, $type, $filePath]);
     $id = $pdo->lastInsertId();
@@ -55,6 +67,13 @@ if ($method === 'POST') {
 
 if ($method === 'DELETE') {
     $id = $_GET['id'] ?? 0;
+    
+    if ($useDemo) {
+        $deleted = $demoStorage->deleteDocument($id, $userId);
+        echo json_encode(['message' => 'Document deleted']);
+        exit;
+    }
+
     $stmt = $pdo->prepare("DELETE FROM documents WHERE id = ? AND user_id = ?");
     $stmt->execute([$id, $userId]);
     echo json_encode(['message' => 'Document deleted']);
